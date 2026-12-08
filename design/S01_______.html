@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>chatbot — 학습 상담 챗봇 웹 서비스</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1d98feb191d62ed3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#7C3AED',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9D4EDD',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#33323E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E7EB',
+        'light-on-secondary-container': '#13111C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F7F7F8',
+        'light-on-background': '#13111C',
+        'light-surface': '#F7F7F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F5',
+        'light-surface-container': '#EBEBEB',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface': '#13111C',
+        'light-on-surface-variant': '#545260',
+        'light-outline': '#6C6B7B',
+        'light-outline-variant': '#DCDCE0',
+        'dark-primary': '#7C3AED',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#9D4EDD',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#33323E',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-secondary-container': '#545260',
+        'dark-on-secondary-container': '#F7F7F8',
+        'dark-tertiary': '#9D4EDD',
+        'dark-on-tertiary': '#FFFFFF',
+        'dark-error': '#EF4444',
+        'dark-on-error': '#1C1C1C',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#13111C',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#13111C',
+        'dark-surface-dim': '#08070C',
+        'dark-surface-bright': '#33323E',
+        'dark-surface-container-lowest': '#08070C',
+        'dark-surface-container-low': '#13111C',
+        'dark-surface-container': '#1E1C2A',
+        'dark-surface-container-high': '#33323E',
+        'dark-surface-container-highest': '#545260',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#33323E',
+        'dark-on-surface-variant': '#A1A0AB',
+        'dark-outline': '#6C6B7B',
+        'dark-outline-variant': '#33323E',
+        'dark-inverse-surface': '#F7F7F8',
+        'dark-inverse-on-surface': '#13111C',
+        'dark-inverse-primary': '#7C3AED',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Serif"', 'sans-serif'],
+        'headline': ['"IBM Plex Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '70px', letterSpacing: '0px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '50px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['24px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Thin.woff2') format('woff2'); font-weight: 100; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-ExtraLight.woff2') format('woff2'); font-weight: 200; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+    html, body, .font-display, .font-headline, .font-title, .font-body, .font-label { font-family: 'Heejoy', 'Noto Sans KR', sans-serif !important; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    /*
+    From Uiverse.io by iZOXVL - https://uiverse.io/iZOXVL/wise-goat-75
+    MIT License, Copyright (c) iZOXVL (Armando VL)
+    */
+    .catbot-uiverse-btn {
+      padding: 15px 30px;
+      border: 2px solid #3E3B52;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-radius: 30px;
+      transition: all 0.4s ease;
+      outline: none;
+      position: relative;
+      overflow: hidden;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .catbot-uiverse-btn--sm {
+      padding: 8px 18px;
+      font-size: 0.95rem;
+    }
+    .catbot-uiverse-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0) 70%
+      );
+      transform: scale(0);
+      transition: transform 0.5s ease;
+      pointer-events: none;
+    }
+    .catbot-uiverse-btn:hover::after {
+      transform: scale(4);
+    }
+    .catbot-uiverse-btn:hover {
+      border-color: #9D4EDD;
+      background: #262335;
+    }
+    .catbot-uiverse-btn:focus-visible {
+      outline: 2px solid #7C3AED;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body">
+  <div class="min-h-screen flex flex-col bg-gradient-to-b from-dark-surface via-dark-surface-container-low to-dark-surface">
+    <!-- Shared Header -->
+    <header class="border-b border-dark-outline-variant bg-dark-surface-container-lowest/90">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+        <a href="LandingPage.html" class="flex items-center gap-2.5 text-dark-on-surface">
+          <span class="w-2.5 h-2.5 rounded-full bg-dark-primary" aria-hidden="true"></span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">chatbot</span>
+        </a>
+
+        <nav aria-label="주 메뉴" class="hidden md:flex items-center gap-6">
+          <a href="LandingPage.html" aria-current="page" class="font-label text-label-lg text-dark-on-surface border-b-2 border-dark-primary py-5">홈</a>
+          <a href="../chatbot/ChatbotInterface.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface py-5 transition-colors duration-state-change">학습 상담</a>
+          <a href="../account/AccountManagement.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface py-5 transition-colors duration-state-change">계정 관리</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../login/LoginPage.html" data-component-id="button-secondary-sm" data-component-type="button" data-component-variant="secondary" class="catbot-uiverse-btn catbot-uiverse-btn--sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">로그인</span>
+          </a>
+          <a href="../register/RegistrationPage.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="catbot-uiverse-btn catbot-uiverse-btn--sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">회원가입</span>
+          </a>
+        </div>
+      </div>
+      <nav aria-label="모바일 주 메뉴" class="md:hidden border-t border-dark-outline-variant px-page-margin py-2 flex items-center justify-center gap-6">
+        <a href="LandingPage.html" aria-current="page" class="font-label text-label-md text-dark-on-surface border-b-2 border-dark-primary py-1">홈</a>
+        <a href="../chatbot/ChatbotInterface.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface py-1">학습 상담</a>
+        <a href="../account/AccountManagement.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface py-1">계정 관리</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Compact Direct Entry Hero -->
+      <section class="max-w-6xl mx-auto px-page-margin py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">웹 기반 학습 상담 챗봇 서비스</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">학습 고민, chatbot과 해결하세요</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">학습 방법부터 개념 정리까지, 궁금한 질문을 텍스트로 입력하면 chatbot이 이해하기 쉬운 답변을 바로 안내해 드립니다.</p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="../chatbot/ChatbotInterface.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="catbot-uiverse-btn">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">상담 시작하기</span>
+              </a>
+
+              <a href="../login/LoginPage.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="catbot-uiverse-btn">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">로그인하기</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Live-style Chatbot Preview Card -->
+          <div class="lg:col-span-6">
+            <article data-component-id="card-preview" data-component-type="card" data-component-variant="elevated" class="p-6 rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col gap-5">
+              <header class="flex items-center justify-between pb-4 border-b border-dark-outline-variant">
+                <div class="flex items-center gap-3">
+                  <div class="flex flex-col">
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">chatbot 학습 상담</h2>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">지금 바로 질문할 수 있어요</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant font-label text-label-sm">대화 미리보기</span>
+              </header>
+
+              <div class="flex flex-col gap-4">
+                <!-- Sample User Question -->
+                <div class="self-end max-w-md px-4 py-3 rounded bg-dark-primary text-dark-on-primary">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-balance">기말고사까지 2주 남았는데, 전공 과목 복습 계획을 어떻게 세우면 좋을까요?</p>
+                </div>
+
+                <!-- Sample Bot Answer -->
+                <div class="self-start max-w-md px-4 py-3.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface flex flex-col gap-2">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">2주 기간은 핵심 개념 정리와 문제 풀이를 나누어 진행하기 좋습니다.</p>
+                  <ul class="list-disc pl-5 font-body text-body-md text-dark-on-surface-variant flex flex-col gap-1">
+                    <li>1주차: 단원별 핵심 요약 노트 작성 및 취약 개념 파악</li>
+                    <li>2주차: 기출문제 풀이와 오답 중심 반복 복습</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-dark-outline-variant flex items-center justify-between gap-3">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">궁금한 학습 질문을 직접 입력해 보세요.</span>
+                <a href="../chatbot/ChatbotInterface.html" class="inline-flex items-center gap-1 font-label text-label-lg text-dark-on-surface hover:text-dark-primary-container transition-colors duration-state-change">
+                  <span>바로 질문하기</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Capabilities (Strictly aligned with PRD Goals 1–4) -->
+      <section class="border-t border-dark-outline-variant bg-dark-surface-container-low py-12">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-8">
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-md" class="font-title text-headline-md text-dark-on-surface">chatbot이 제공하는 핵심 기능</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">복잡한 절차 없이 필요한 학습 상담과 계정 관리 기능만 깔끔하게 담았습니다.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-6 rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col gap-3">
+              <span class="material-symbols-outlined text-headline-md text-dark-primary-container" aria-hidden="true">bolt</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">손쉬운 상담 접근</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">웹 브라우저에서 별도 설치 없이 바로 학습 상담 챗봇 화면으로 이동해 상담을 시작할 수 있습니다.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-6 rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col gap-3">
+              <span class="material-symbols-outlined text-headline-md text-dark-primary-container" aria-hidden="true">forum</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">직관적인 질문과 답변</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">학습 관련 질문을 텍스트로 입력하면 전용 대화 화면에서 chatbot의 답변을 한눈에 확인할 수 있습니다.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-6 rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col gap-3">
+              <span class="material-symbols-outlined text-headline-md text-dark-primary-container" aria-hidden="true">manage_accounts</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">간편한 계정 관리</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">회원가입과 로그인을 통해 계정을 이용하고, 언제든 개인 정보 수정 및 회원 탈퇴를 진행할 수 있습니다.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-dark-outline-variant bg-dark-surface-container-lowest py-6">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 chatbot. 학습 상담 챗봇 웹 서비스.</span>
+        <div class="flex items-center gap-6">
+          <a href="../chatbot/ChatbotInterface.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">학습 상담</a>
+          <a href="../login/LoginPage.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">로그인</a>
+          <a href="../account/AccountManagement.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">계정 관리</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      function getSession() {
+        try {
+          const raw = localStorage.getItem('catbot_session');
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function clearSession() {
+        try {
+          localStorage.removeItem('catbot_session');
+        } catch (e) {}
+      }
+
+      const session = getSession();
+      const authContainer = document.querySelector('header .flex.items-center.gap-3');
+      const heroLoginLink = document.querySelector('main section a[data-component-id="button-secondary"]');
+      if (session && authContainer) {
+        authContainer.innerHTML =
+          '<a href="../account/AccountManagement.html" data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary-container transition-colors duration-state-change"></a>' +
+          '<button type="button" id="header-logout-btn" class="catbot-uiverse-btn catbot-uiverse-btn--sm">' +
+          '<span data-design-text-token="label-lg" class="font-label text-label-lg">로그아웃</span></button>';
+        authContainer.querySelector('a').textContent = (session.name || '학습자') + '님';
+        document.getElementById('header-logout-btn').addEventListener('click', function () {
+          clearSession();
+          window.location.reload();
+        });
+        if (heroLoginLink) {
+          heroLoginLink.setAttribute('href', '../account/AccountManagement.html');
+          heroLoginLink.querySelector('span').textContent = '계정 관리';
+        }
+      }
+    })();
+  </script>
+
+
+</body></html>

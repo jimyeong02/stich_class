@@ -1,0 +1,129 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'provider', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'name', 'email', 'provider', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.provider is string
+        && data.provider in ['google', 'password']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, userId) {
+      return data.keys().hasAll(['uid', 'sender', 'text', 'timeLabel', 'orderIndex', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'sender', 'text', 'timeLabel', 'orderIndex', 'createdAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.sender is string
+        && data.sender in ['user', 'bot']
+        && data.text is string
+        && data.text.size() >= 1
+        && data.text.size() <= 8000
+        && data.timeLabel is string
+        && data.timeLabel.size() >= 1
+        && data.timeLabel.size() <= 40
+        && data.orderIndex is number
+        && data.orderIndex >= 0
+        && data.createdAt is timestamp;
+    }
+
+    // Connection check doc (read-only ping)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Private User Profiles (PII isolated strictly to owner; list forbidden)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().provider == existing().provider
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'email', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Private Study Counseling Chat Messages
+      match /messages/{messageId} {
+        allow get: if isValidId(userId)
+          && isValidId(messageId)
+          && isOwner(userId)
+          && existing().uid == request.auth.uid;
+
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(messageId)
+          && isOwner(userId)
+          && isValidChatMessage(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId)
+          && isValidId(messageId)
+          && isOwner(userId)
+          && existing().uid == request.auth.uid;
+      }
+    }
+  }
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 — chatbot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1d98feb191d62ed3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#7C3AED',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9D4EDD',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#33323E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E7EB',
+        'light-on-secondary-container': '#13111C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F7F7F8',
+        'light-on-background': '#13111C',
+        'light-surface': '#F7F7F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F5',
+        'light-surface-container': '#EBEBEB',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface': '#13111C',
+        'light-on-surface-variant': '#545260',
+        'light-outline': '#6C6B7B',
+        'light-outline-variant': '#DCDCE0',
+        'dark-primary': '#7C3AED',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#9D4EDD',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#33323E',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-secondary-container': '#545260',
+        'dark-on-secondary-container': '#F7F7F8',
+        'dark-tertiary': '#9D4EDD',
+        'dark-on-tertiary': '#FFFFFF',
+        'dark-error': '#EF4444',
+        'dark-on-error': '#1C1C1C',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#13111C',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#13111C',
+        'dark-surface-dim': '#08070C',
+        'dark-surface-bright': '#33323E',
+        'dark-surface-container-lowest': '#08070C',
+        'dark-surface-container-low': '#13111C',
+        'dark-surface-container': '#1E1C2A',
+        'dark-surface-container-high': '#33323E',
+        'dark-surface-container-highest': '#545260',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#33323E',
+        'dark-on-surface-variant': '#A1A0AB',
+        'dark-outline': '#6C6B7B',
+        'dark-outline-variant': '#33323E',
+        'dark-inverse-surface': '#F7F7F8',
+        'dark-inverse-on-surface': '#13111C',
+        'dark-inverse-primary': '#7C3AED',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Serif"', 'sans-serif'],
+        'headline': ['"IBM Plex Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '70px', letterSpacing: '0px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '50px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['24px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Thin.woff2') format('woff2'); font-weight: 100; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-ExtraLight.woff2') format('woff2'); font-weight: 200; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+    @font-face { font-family: 'Heejoy'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+    html, body, .font-display, .font-headline, .font-title, .font-body, .font-label { font-family: 'Heejoy', 'Noto Sans KR', sans-serif !important; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    /*
+    From Uiverse.io by iZOXVL - https://uiverse.io/iZOXVL/wise-goat-75
+    MIT License, Copyright (c) iZOXVL (Armando VL)
+    */
+    .catbot-uiverse-btn {
+      padding: 15px 30px;
+      border: 2px solid #3E3B52;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-radius: 30px;
+      transition: all 0.4s ease;
+      outline: none;
+      position: relative;
+      overflow: hidden;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .catbot-uiverse-btn--sm {
+      padding: 8px 18px;
+      font-size: 0.95rem;
+    }
+    .catbot-uiverse-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0) 70%
+      );
+      transform: scale(0);
+      transition: transform 0.5s ease;
+      pointer-events: none;
+    }
+    .catbot-uiverse-btn:hover::after {
+      transform: scale(4);
+    }
+    .catbot-uiverse-btn:hover {
+      border-color: #9D4EDD;
+      background: #262335;
+    }
+    .catbot-uiverse-btn:focus-visible {
+      outline: 2px solid #7C3AED;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body">
+  <div class="min-h-screen flex flex-col bg-gradient-to-b from-dark-surface via-dark-surface-container-low to-dark-surface">
+    <!-- Minimal Auth Header -->
+    <header class="border-b border-dark-outline-variant bg-dark-surface-container-lowest/90">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 text-dark-on-surface">
+          <span class="w-2.5 h-2.5 rounded-full bg-dark-primary" aria-hidden="true"></span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">chatbot</span>
+        </a>
+        <a href="../landing/LandingPage.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>홈으로 돌아가기</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="flex-1 flex items-center justify-center px-page-margin py-12">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-md p-8 rounded bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col gap-6">
+        <header class="flex flex-col gap-1.5">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">로그인</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">chatbot 계정으로 로그인해 학습 상담을 이어가세요.</p>
+        </header>
+
+        <form id="login-form" class="flex flex-col gap-4" novalidate>
+          <div id="login-error" role="alert" class="hidden px-3.5 py-2.5 rounded bg-dark-error-container text-dark-on-error-container font-body text-body-sm"></div>
+
+          <!-- Email Input -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">이메일</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-dark-on-surface-variant absolute left-3 pointer-events-none">mail</span>
+              <input id="login-email" type="email" required placeholder="learner@catbot.kr" inputmode="email" class="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant/60 font-body text-body-md focus:outline-none focus:border-dark-primary focus:ring-1 focus:ring-dark-primary transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <!-- Password Input -->
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">비밀번호</span>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" required placeholder="비밀번호를 입력해 주세요" autocomplete="current-password" class="w-full pl-3.5 pr-10 py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant/60 font-body text-body-md focus:outline-none focus:border-dark-primary focus:ring-1 focus:ring-dark-primary transition-colors duration-state-change">
+              <button type="button" id="toggle-password" aria-label="비밀번호 표시 전환" class="absolute right-2.5 inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:text-dark-on-surface cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="catbot-uiverse-btn w-full mt-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">로그인하기</span>
+          </button>
+        </form>
+
+        <footer class="pt-4 border-t border-dark-outline-variant flex items-center justify-center gap-2">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">아직 계정이 없으신가요?</span>
+          <a href="../register/RegistrationPage.html" class="font-label text-label-lg text-dark-on-surface underline hover:text-dark-primary-container">회원가입</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('login-email');
+      const pwInput = document.getElementById('login-password');
+      const toggleBtn = document.getElementById('toggle-password');
+      const icon = toggleBtn.querySelector('.material-symbols-outlined');
+      const errorBox = document.getElementById('login-error');
+
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = pwInput.type === 'password';
+        pwInput.type = isPassword ? 'text' : 'password';
+        icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorBox.classList.add('hidden');
+        const email = emailInput.value.trim();
+        const password = pwInput.value;
+
+        if (!email || !email.includes('@')) {
+          showError('올바른 이메일 주소를 입력해 주세요.');
+          emailInput.focus();
+          return;
+        }
+        if (!password || password.length < 8) {
+          showError('비밀번호는 8자 이상 입력해 주세요.');
+          pwInput.focus();
+          return;
+        }
+
+        let storedUser = null;
+        try {
+          const raw = localStorage.getItem('catbot_user');
+          storedUser = raw ? JSON.parse(raw) : null;
+        } catch (err) {}
+
+        if (storedUser && storedUser.email === email && storedUser.password !== password) {
+          showError('이메일 또는 비밀번호가 일치하지 않습니다.');
+          pwInput.focus();
+          return;
+        }
+
+        const sessionUser = storedUser && storedUser.email === email
+          ? { name: storedUser.name, email: storedUser.email }
+          : { name: email.split('@')[0], email: email };
+
+        try {
+          localStorage.setItem('catbot_session', JSON.stringify(sessionUser));
+          if (!storedUser) {
+            localStorage.setItem('catbot_user', JSON.stringify({ name: sessionUser.name, email: sessionUser.email, password: password }));
+          }
+        } catch (err) {}
+
+        let nextUrl = '../chatbot/ChatbotInterface.html';
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const target = params.get('redirect');
+          if (target && !target.startsWith('http') && !target.startsWith('//')) {
+            nextUrl = target;
+          }
+        } catch (err) {}
+
+        window.location.href = nextUrl;
+      });
+    })();
+  </script>
+
+
+</body></html>

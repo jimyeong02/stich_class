@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@theme {
+  --color-light-primary: #7C3AED;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #9D4EDD;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #33323E;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E5E7EB;
+  --color-light-on-secondary-container: #13111C;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #F7F7F8;
+  --color-light-on-background: #13111C;
+  --color-light-surface: #F7F7F8;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F3F3F5;
+  --color-light-surface-container: #EBEBEB;
+  --color-light-surface-container-high: #E5E7EB;
+  --color-light-on-surface: #13111C;
+  --color-light-on-surface-variant: #545260;
+  --color-light-outline: #6C6B7B;
+  --color-light-outline-variant: #DCDCE0;
+
+  --color-dark-primary: #7C3AED;
+  --color-dark-on-primary: #FFFFFF;
+  --color-dark-primary-container: #9D4EDD;
+  --color-dark-on-primary-container: #FFFFFF;
+  --color-dark-secondary: #33323E;
+  --color-dark-on-secondary: #FFFFFF;
+  --color-dark-secondary-container: #545260;
+  --color-dark-on-secondary-container: #F7F7F8;
+  --color-dark-tertiary: #9D4EDD;
+  --color-dark-on-tertiary: #FFFFFF;
+  --color-dark-error: #EF4444;
+  --color-dark-on-error: #1C1C1C;
+  --color-dark-error-container: #7F1D1D;
+  --color-dark-on-error-container: #FEE2E2;
+  --color-dark-background: #13111C;
+  --color-dark-on-background: #FFFFFF;
+  --color-dark-surface: #13111C;
+  --color-dark-surface-dim: #08070C;
+  --color-dark-surface-bright: #33323E;
+  --color-dark-surface-container-lowest: #08070C;
+  --color-dark-surface-container-low: #13111C;
+  --color-dark-surface-container: #1E1C2A;
+  --color-dark-surface-container-high: #33323E;
+  --color-dark-surface-container-highest: #545260;
+  --color-dark-on-surface: #FFFFFF;
+  --color-dark-surface-variant: #33323E;
+  --color-dark-on-surface-variant: #A1A0AB;
+  --color-dark-outline: #6C6B7B;
+  --color-dark-outline-variant: #33323E;
+  --color-dark-inverse-surface: #F7F7F8;
+  --color-dark-inverse-on-surface: #13111C;
+  --color-dark-inverse-primary: #7C3AED;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  --font-display: 'Heejoy', 'Noto Sans KR', sans-serif;
+  --font-headline: 'Heejoy', 'Noto Sans KR', sans-serif;
+  --font-title: 'Heejoy', 'Noto Sans KR', sans-serif;
+  --font-body: 'Heejoy', 'Noto Sans KR', sans-serif;
+  --font-label: 'Heejoy', 'Noto Sans KR', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 70px;
+  --text-display-lg--font-weight: 500;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-display-lg-mobile--font-weight: 500;
+
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 50px;
+  --text-headline-lg--font-weight: 500;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 36px;
+  --text-headline-lg-mobile--font-weight: 500;
+
+  --text-headline-md: 36px;
+  --text-headline-md--line-height: 48px;
+  --text-headline-md--font-weight: 400;
+
+  --text-headline-md-mobile: 24px;
+  --text-headline-md-mobile--line-height: 32px;
+  --text-headline-md-mobile--font-weight: 500;
+
+  --text-headline-sm: 24px;
+  --text-headline-sm--line-height: 36px;
+  --text-headline-sm--font-weight: 500;
+
+  --text-title-md: 20px;
+  --text-title-md--line-height: 28px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 18px;
+  --text-body-md--line-height: 27px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 16px;
+  --text-label-lg--line-height: 24px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-sm: 14px;
+  --text-mono-sm--line-height: 20px;
+  --text-mono-sm--font-weight: 400;
+
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 240ms;
+  --transition-duration-surface-exit: 150ms;
+}
+
+@font-face {
+  font-family: 'Heejoy';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Thin.woff2') format('woff2');
+  font-weight: 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Heejoy';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-ExtraLight.woff2') format('woff2');
+  font-weight: 200;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Heejoy';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Heejoy';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Heejoy';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Heejoy';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Heejoy';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Heejoy';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Heejoy';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
+html,
+body,
+.font-display,
+.font-headline,
+.font-title,
+.font-body,
+.font-label {
+  font-family: 'Heejoy', 'Noto Sans KR', sans-serif;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/*
+From Uiverse.io by iZOXVL - https://uiverse.io/iZOXVL/wise-goat-75
+MIT License, Copyright (c) iZOXVL (Armando VL)
+*/
+.catbot-uiverse-btn {
+  padding: 15px 30px;
+  border: 2px solid #3E3B52;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: all 0.4s ease;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.catbot-uiverse-btn--sm {
+  padding: 8px 18px;
+  font-size: 0.95rem;
+}
+
+.catbot-uiverse-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: scale(0);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+
+.catbot-uiverse-btn:hover::after {
+  transform: scale(4);
+}
+
+.catbot-uiverse-btn:hover {
+  border-color: #9D4EDD;
+  background: #262335;
+}
+
+.catbot-uiverse-btn:focus-visible {
+  outline: 2px solid #7C3AED;
+  outline-offset: 2px;
+}
+
+.catbot-uiverse-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
