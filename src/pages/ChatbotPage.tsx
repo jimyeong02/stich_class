@@ -70,23 +70,53 @@ function renderFormattedInline(text: string): React.ReactNode[] {
   });
 }
 
-async function parseChatApiResponse(
-  response: Response
-): Promise<{ reply?: string; error?: string }> {
-  const rawText = await response.text();
+const CHATBOT_API_URL = 'https://haiku-halved-remote.ngrok-free.dev/mentor/chat';
+
+async function requestChatbotAnswer(question: string): Promise<string> {
+  let response: Response;
   try {
-    return JSON.parse(rawText) as { reply?: string; error?: string };
-  } catch {
-    const trimmed = rawText.trim().toLowerCase();
-    if (trimmed.startsWith('<!doctype') || trimmed.startsWith('<html')) {
-      throw new Error(
-        `백엔드 상담 API(/api/chat)에 연결할 수 없어 HTML 응답을 받았습니다 (HTTP ${response.status}). 잠시 후 다시 시도하거나 개발 서버 상태를 확인해 주세요.`
-      );
-    }
+    response = await fetch(CHATBOT_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'ngrok-skip-browser-warning': 'true',
+      },
+      body: JSON.stringify({
+        session_id: 'student_1',
+        question,
+      }),
+    });
+  } catch (err: unknown) {
+    const reason = err instanceof Error ? err.message : '네트워크 연결 실패';
     throw new Error(
-      `서버 응답 형식이 올바르지 않습니다 (HTTP ${response.status}). 잠시 후 다시 시도해 주세요.`
+      `서버 통신 오류가 발생했습니다 (${reason}). 챗봇 서버 실행 상태 및 CORS 설정을 확인해 주세요.`
     );
   }
+
+  const rawText = await response.text();
+  let data: { answer?: unknown; error?: unknown; detail?: unknown } | null = null;
+  try {
+    data = JSON.parse(rawText) as { answer?: unknown; error?: unknown; detail?: unknown };
+  } catch {
+    if (!response.ok) {
+      throw new Error(`서버 오류가 발생했습니다 (HTTP ${response.status}).`);
+    }
+    throw new Error('서버 응답이 올바른 JSON 형식이 아닙니다.');
+  }
+
+  if (!response.ok) {
+    const serverMsg =
+      (typeof data?.error === 'string' && data.error) ||
+      (typeof data?.detail === 'string' && data.detail) ||
+      `HTTP ${response.status}`;
+    throw new Error(`서버 오류가 발생했습니다 (${serverMsg}).`);
+  }
+
+  if (typeof data?.answer !== 'string' || !data.answer.trim()) {
+    throw new Error('서버 응답 JSON에 answer 값이 포함되어 있지 않습니다.');
+  }
+
+  return data.answer;
 }
 
 export const ChatbotPage: React.FC<ChatbotPageProps> = ({
@@ -158,30 +188,14 @@ export const ChatbotPage: React.FC<ChatbotPageProps> = ({
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages: updatedMessages.map((m) => ({
-            sender: m.sender,
-            text: m.text,
-          })),
-          userName: session?.name,
-        }),
-      });
-
-      const data = await parseChatApiResponse(response);
-
-      if (!response.ok || !data.reply) {
-        throw new Error(data.error || '상담 답변을 가져오는 중 문제가 발생했습니다.');
-      }
+      const answer = await requestChatbotAnswer(text);
 
       const botMs = Date.now();
       const botMsg: ChatMessage = {
         id: `msg-${botMs}-bot`,
         sender: 'bot',
         time: getTimeLabel(),
-        text: data.reply,
+        text: answer,
       };
 
       const nextMessages = [...updatedMessages, botMsg];
@@ -251,50 +265,34 @@ export const ChatbotPage: React.FC<ChatbotPageProps> = ({
     }
   };
 
-  const handleRetryLast = () => {
+  const handleRetryLast = async () => {
     const lastUser = [...messages].reverse().find((m) => m.sender === 'user');
     if (!lastUser || isLoading) return;
     setErrorMessage(null);
     setIsLoading(true);
-    fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        messages: messages.map((m) => ({
-          sender: m.sender,
-          text: m.text,
-        })),
-        userName: session?.name,
-      }),
-    })
-      .then(async (res) => {
-        const data = await parseChatApiResponse(res);
-        if (!res.ok || !data.reply) {
-          throw new Error(data.error || '상담 답변을 가져오는 중 문제가 발생했습니다.');
-        }
-        const botMs = Date.now();
-        const botMsg: ChatMessage = {
-          id: `msg-${botMs}-bot`,
-          sender: 'bot',
-          time: getTimeLabel(),
-          text: data.reply,
-        };
-        const nextMessages = [...messages, botMsg];
-        setMessages(nextMessages);
-        if (!canSyncFirestore) {
-          saveMessages(nextMessages);
-        } else if (session?.uid) {
-          void saveUserChatMessage(session.uid, botMsg, botMs).catch(() => {});
-        }
-      })
-      .catch((err: unknown) => {
-        const msg =
-          err instanceof Error ? err.message : '서버와 통신하는 중 오류가 발생했습니다.';
-        setErrorMessage(msg);
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
+    try {
+      const answer = await requestChatbotAnswer(lastUser.text);
+      const botMs = Date.now();
+      const botMsg: ChatMessage = {
+        id: `msg-${botMs}-bot`,
+        sender: 'bot',
+        time: getTimeLabel(),
+        text: answer,
+      };
+      const nextMessages = [...messages, botMsg];
+      setMessages(nextMessages);
+      if (!canSyncFirestore) {
+        saveMessages(nextMessages);
+      } else if (session?.uid) {
+        void saveUserChatMessage(session.uid, botMsg, botMs).catch(() => {});
+      }
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : '서버와 통신하는 중 오류가 발생했습니다.';
+      setErrorMessage(msg);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
